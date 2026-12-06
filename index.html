@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Por qué se inunda tu colonia y la de al lado no?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,500;0,6..72,600;1,6..72,300&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Mundo visual unico: noche de tormenta sobre el desierto.
+   Azul agua = cauces y datos. Ambar = las 60 colonias que reinciden.
+   Dos actos: cuando llueve y donde pega. */
+:root{
+  color-scheme: dark;
+  --surface:#0d131f;
+  --surface-2:#141c2b;
+  --surface-3:#1d2638;
+  --text:#e8eef7;
+  --text-2:#93a1b8;
+  --text-3:#64748b;
+  --agua:#338ced;
+  --ambar:#e76624;
+  --linea:#273349;
+  --r1:#cce3fd; --r2:#84b9f3; --r3:#519ced; --r4:#1b64be;
+  --display:"Newsreader",Georgia,"Times New Roman",serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--surface);color:var(--text);
+  font-family:var(--body);font-size:17px;line-height:1.6;overflow-x:hidden}
+h1,h2,h3{font-family:var(--display);font-weight:500;text-wrap:balance;margin:0}
+p{margin:0 0 1em}
+p:last-child{margin-bottom:0}
+strong{font-weight:600;color:#fff}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+
+.hero{padding:13vh 0 8vh}
+.hero .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--agua);font-weight:600;margin-bottom:22px}
+.hero h1{font-size:clamp(2.4rem,8vw,4.3rem);line-height:1.05;letter-spacing:-.02em}
+.hero h1 em{font-style:italic;color:var(--agua)}
+.hero .standfirst{font-family:var(--display);font-size:clamp(1.15rem,3.6vw,1.5rem);
+  line-height:1.5;color:var(--text-2);margin-top:28px;max-width:42ch;font-weight:300}
+.byline{margin-top:34px;padding-top:20px;border-top:1px solid var(--linea);
+  font-size:13.5px;color:var(--text-3);line-height:1.7}
+.byline b{color:var(--text-2);font-weight:500}
+
+/* ------------------------------------------------------------- actos */
+.acto{padding:11vh 0 2vh}
+.acto .n{font-family:var(--display);font-size:13px;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--ambar);font-weight:600;margin-bottom:16px}
+.acto h2{font-size:clamp(2rem,6vw,3rem);line-height:1.1;letter-spacing:-.02em;
+  margin-bottom:20px}
+.acto .lead{font-size:1.1rem;color:var(--text-2);max-width:60ch}
+
+.bloque{padding:5vh 0}
+.bloque h3{font-size:clamp(1.4rem,4vw,1.9rem);line-height:1.2;margin-bottom:14px}
+.bloque .lead{font-size:1.05rem;color:var(--text-2);max-width:62ch;margin-bottom:30px}
+.nota{font-size:13.5px;color:var(--text-3);margin-top:14px;max-width:62ch}
+/* Pie que dice cómo leer la figura, encima de ella (regla IEEE). */
+.pie-fig{font-size:13.5px;color:var(--text-2);max-width:62ch;margin-bottom:18px}
+.resumen{background:var(--surface-2);border:1px solid var(--linea);
+  border-left:3px solid var(--agua);border-radius:0 16px 16px 0;padding:26px 24px}
+.resumen h2{font-size:1.5rem;margin-bottom:16px}
+.resumen ul{margin:0 0 14px;padding-left:20px;color:var(--text-2)}
+.resumen li{margin-bottom:9px;font-size:1.02rem}
+.resumen p{font-size:14px;color:var(--text-3);margin:0}
+.viz{width:100%;height:auto;display:block;overflow:visible}
+
+/* ------------------------------------------------------- scrollytell */
+.scrolly{position:relative}
+.stage{position:sticky;top:0;height:100svh;z-index:0;
+  display:grid;place-items:center;overflow:hidden}
+#mapa{display:block;width:100%;height:100%}
+.steps{position:relative;z-index:1;margin-top:-100svh}
+.step{min-height:98svh;display:flex;align-items:flex-end;padding:0 20px 11vh}
+.card{background:rgba(13,19,31,.90);border:1px solid var(--linea);
+  border-radius:14px;padding:24px 22px;max-width:430px;width:100%;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.card h3{font-size:1.55rem;line-height:1.2;margin-bottom:13px;letter-spacing:-.01em}
+.card p{font-size:16px;color:var(--text-2)}
+.card .big{font-family:var(--display);font-size:3.3rem;line-height:1;
+  color:var(--agua);font-variant-numeric:tabular-nums;margin-bottom:4px}
+.card .big.amb{color:var(--ambar)}
+.card .big-sub{font-size:14px;color:var(--text-3);margin-bottom:16px}
+@media (min-width:860px){
+  .step{align-items:center;padding-bottom:0}
+  .card{margin-left:4vw}
+  .hero{padding-top:16vh}
+}
+.leyenda{position:absolute;left:16px;bottom:16px;z-index:3;
+  background:rgba(13,19,31,.84);border:1px solid var(--linea);border-radius:10px;
+  padding:11px 13px;font-size:12px;color:var(--text-2);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  max-width:235px;opacity:0;transition:opacity .4s ease;pointer-events:none}
+.leyenda.on{opacity:1}
+.leyenda .fila{display:flex;align-items:center;gap:8px;margin-top:5px}
+.leyenda .sw{width:14px;height:10px;border-radius:2px;flex:none}
+.leyenda .tit{font-weight:600;color:var(--text);font-size:11px;
+  letter-spacing:.06em;text-transform:uppercase}
+#tip{position:fixed;z-index:50;pointer-events:none;opacity:0;
+  background:var(--surface-3);border:1px solid var(--linea);border-radius:8px;
+  padding:8px 11px;font-size:13px;line-height:1.45;
+  box-shadow:0 8px 24px rgba(0,0,0,.5);transition:opacity .12s;max-width:230px}
+#tip.on{opacity:1}
+#tip b{display:block;color:#fff;font-weight:600;margin-bottom:2px}
+#tip span{color:var(--text-2)}
+
+/* -------------------------------------------------- carrusel por año */
+.anios{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:20px;align-items:center}
+.anios button{background:var(--surface-2);border:1px solid var(--linea);
+  color:var(--text-2);font:inherit;font-size:14.5px;font-variant-numeric:tabular-nums;
+  padding:6px 13px;border-radius:999px;cursor:pointer;
+  transition:background .2s,color .2s,border-color .2s}
+.anios button:hover{color:var(--text);border-color:var(--text-3)}
+.anios button[aria-pressed="true"]{background:var(--agua);border-color:var(--agua);
+  color:#fff;font-weight:600}
+.anios button:focus-visible{outline:2px solid var(--agua);outline-offset:3px}
+.anios .sep{flex:1}
+.anios .play{border-radius:999px;padding:6px 14px}
+.pic{background:var(--surface-2);border:1px solid var(--linea);
+  border-radius:16px;padding:22px 18px 16px}
+.pic-cab{display:flex;justify-content:space-between;align-items:baseline;
+  gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.pic-cab .y{font-family:var(--display);font-size:2.6rem;line-height:1;
+  font-variant-numeric:tabular-nums}
+.pic-cab .tot{font-size:14px;color:var(--text-2);text-align:right;line-height:1.5}
+.pic-cab .tot b{color:var(--text);font-weight:600;font-variant-numeric:tabular-nums}
+.lamina{transition:opacity .35s ease}
+.lamina.fuera{opacity:0}
+.panel-pic + .panel-pic{margin-top:18px;padding-top:16px;border-top:1px solid var(--linea)}
+.pic-tit{font-size:13.5px;color:var(--text-2);margin-bottom:9px}
+.emo{display:inline-block;
+  filter:drop-shadow(0 0 .5px rgba(255,255,255,.9)) brightness(1.25) saturate(1.25)}
+.rejilla{display:grid;grid-template-columns:repeat(12,1fr);gap:2px;
+  align-items:end;height:174px}
+.col{display:flex;flex-direction:column;justify-content:flex-end;
+  align-items:center;height:100%;line-height:17px}
+/* Los emoji son glifos oscuros sobre fondo oscuro: el contorno claro y el
+   realce los despegan del fondo sin cambiar su color. */
+.col .g{font-size:14px;line-height:17px;height:17px;
+  filter:drop-shadow(0 0 .5px rgba(255,255,255,.9)) brightness(1.25) saturate(1.25)}
+.col .sindato{color:var(--text-3);font-size:15px;line-height:17px}
+.col .cero{color:var(--linea);font-size:13px;line-height:17px}
+.meses{display:grid;grid-template-columns:repeat(12,1fr);gap:2px;
+  margin-top:7px;padding-top:7px;border-top:1px solid var(--linea)}
+.meses span{text-align:center;font-size:11px;color:var(--text-3)}
+.meses span.jas{color:var(--ambar);font-weight:600}
+.pic-pie{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  margin-top:16px;padding-top:13px;border-top:1px solid var(--linea);
+  font-size:12.5px;color:var(--text-3)}
+@media (max-width:620px){
+  .col .g{font-size:11px;line-height:14px;height:14px}
+  .rejilla{height:144px}
+  .col{line-height:14px}
+  .pic-cab .y{font-size:2rem}
+}
+
+/* ------------------------------------------------------ panel lluvia */
+.panel{background:var(--surface-2);border:1px solid var(--linea);
+  border-radius:16px;padding:26px 22px}
+.barras{display:flex;align-items:flex-end;gap:10px;height:210px;margin-bottom:6px}
+.barra{flex:1;display:flex;flex-direction:column;justify-content:flex-end;
+  height:100%;gap:7px;cursor:pointer;background:none;border:0;padding:0;font:inherit}
+.barra .v{font-size:14px;color:var(--text-2);text-align:center;
+  font-variant-numeric:tabular-nums;transition:color .25s}
+.barra .f{width:100%;background:var(--surface-3);border-radius:5px 5px 0 0;
+  transition:background .25s}
+.barra[aria-pressed="true"] .f{background:var(--ambar)}
+.barra[aria-pressed="true"] .v{color:var(--ambar);font-weight:600}
+.barra:focus-visible{outline:2px solid var(--agua);outline-offset:3px;border-radius:5px}
+.ejes{display:flex;gap:10px;border-top:1px solid var(--linea);padding-top:9px}
+.ejes div{flex:1;text-align:center;font-size:11.5px;color:var(--text-2);line-height:1.45}
+.ejes .gotas{font-size:11px;letter-spacing:-1px;
+  filter:drop-shadow(0 0 .5px rgba(255,255,255,.9)) brightness(1.25) saturate(1.25)}
+.ejes .sub{color:var(--text-3);font-size:10.5px}
+.lectura{margin-top:22px;padding-top:20px;border-top:1px solid var(--linea);
+  display:flex;gap:20px;align-items:baseline;flex-wrap:wrap}
+.lectura .n{font-family:var(--display);font-size:3rem;line-height:1;
+  color:var(--ambar);font-variant-numeric:tabular-nums}
+.lectura .t{font-size:15px;color:var(--text-2);flex:1;min-width:190px}
+input[type=range]{width:100%;margin-top:20px;accent-color:var(--ambar)}
+
+/* ---------------------------------------------------------- buscador */
+.buscador{position:relative;max-width:460px}
+.buscador input[type=text]{width:100%;background:var(--surface-2);
+  border:1px solid var(--linea);border-radius:10px;padding:13px 15px;
+  color:var(--text);font-family:var(--body);font-size:16px}
+.buscador input:focus{outline:2px solid var(--agua);outline-offset:1px;border-color:transparent}
+.sugs{list-style:none;margin:6px 0 0;padding:5px;position:absolute;z-index:10;
+  width:100%;background:var(--surface-3);border:1px solid var(--linea);
+  border-radius:10px;max-height:260px;overflow-y:auto;
+  box-shadow:0 14px 34px rgba(0,0,0,.5)}
+.sugs:empty{display:none}
+.sugs button{display:block;width:100%;text-align:left;background:none;border:0;
+  color:var(--text);font:inherit;font-size:15px;padding:9px 11px;
+  border-radius:7px;cursor:pointer}
+.sugs button:hover,.sugs button:focus-visible{background:var(--agua);color:#fff;outline:none}
+.ficha{margin-top:20px;background:var(--surface-2);border:1px solid var(--linea);
+  border-radius:16px;padding:24px 22px}
+.ficha h3{font-size:1.45rem;margin-bottom:5px}
+.ficha .ctx{font-size:14px;color:var(--agua);font-weight:600;
+  letter-spacing:.04em;text-transform:uppercase;margin-bottom:20px}
+.datos{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));
+  gap:18px;margin-bottom:20px}
+.datos .d .n{font-family:var(--display);font-size:2rem;line-height:1.05;
+  font-variant-numeric:tabular-nums}
+.datos .d .l{font-size:12.5px;color:var(--text-3);line-height:1.35;margin-top:3px}
+.aviso{font-size:13.5px;color:var(--text-2);line-height:1.55;
+  background:var(--surface);border-left:2px solid var(--ambar);
+  padding:12px 14px;border-radius:0 8px 8px 0}
+.pill{display:inline-block;background:rgba(231,102,36,.16);color:var(--ambar);
+  border:1px solid rgba(231,102,36,.4);border-radius:999px;
+  padding:3px 11px;font-size:12.5px;font-weight:600;margin-top:4px}
+
+/* --------------------------------------------------------------- fin */
+.cierre{background:var(--surface-2);border-top:1px solid var(--linea);padding:10vh 0}
+.cierre .remate{font-family:var(--display);font-size:clamp(1.5rem,4.6vw,2.2rem);
+  line-height:1.3;max-width:26ch;margin-bottom:34px}
+.cierre .remate b{color:var(--agua);font-weight:500}
+details{border-top:1px solid var(--linea);padding:16px 0}
+summary{cursor:pointer;font-weight:600;font-size:15.5px;list-style:none;
+  display:flex;justify-content:space-between;align-items:center;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--agua);font-size:21px;line-height:1}
+details[open] summary::after{content:"–"}
+summary:focus-visible{outline:2px solid var(--agua);outline-offset:3px;border-radius:4px}
+details .cont{font-size:14.5px;color:var(--text-2);padding-top:14px}
+details ul{margin:0;padding-left:19px}
+details li{margin-bottom:7px}
+a{color:var(--agua)}
+.pie{font-size:13px;color:var(--text-3);margin-top:40px;padding-top:22px;
+  border-top:1px solid var(--linea)}
+table{border-collapse:collapse;width:100%;font-size:14px;margin-top:6px}
+th,td{text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid var(--linea)}
+th{color:var(--text-3);font-weight:500;font-size:12.5px;
+  text-transform:uppercase;letter-spacing:.05em}
+td.n{font-variant-numeric:tabular-nums;text-align:right;padding-right:0}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<header class="hero wrap">
+  <div class="eyebrow">Hermosillo · 2018 a 2025</div>
+  <h1>¿Por qué se inunda <em>tu colonia</em><br>
+      y la de al lado no?</h1>
+  <p class="standfirst">
+    En Hermosillo llueve fuerte unas seis veces al año. Esos días deciden casi
+    toda la carga del 911. Y el daño no lo reparte la distancia al arroyo.
+    Lo reparte su tamaño.
+  </p>
+  <div class="byline">
+    <b>Jorge Gámez López · Enrique Giottonini Herrera · Ana Patricia Hoyos López ·
+    Andrea Angélica Manzanares Muciño</b><br>
+    Maestría en Ciencia de Datos, Universidad de Sonora.
+    4,176 llamadas al 911 cruzadas con la lluvia diaria y la red de arroyos del INEGI.
+  </div>
+</header>
+
+<!-- Mensaje clave antes de la historia: el lector no tiene que recorrer
+     toda la página para saber qué encontramos. -->
+<section class="bloque wrap">
+  <div class="resumen">
+    <h2>Lo que encontramos</h2>
+    <ul>
+      <li>Casi toda la lluvia del año cae entre julio y septiembre, y las
+        llamadas al 911 caen con ella.</li>
+      <li>Llueve fuerte unas seis veces al año. Esos pocos días mandan.</li>
+      <li>Vivir cerca de un arroyo no basta para inundarse. Lo que cambia las
+        cosas es el tamaño del arroyo que te toca.</li>
+    </ul>
+    <p>Abajo te mostramos cómo llegamos a cada una de estas tres cosas.</p>
+  </div>
+</section>
+
+<!-- ================================================= ACTO 1 · CUÁNDO -->
+<section class="acto wrap">
+  <div class="n">1 · Cuándo pasa</div>
+  <h2>Casi todo pasa entre julio y septiembre</h2>
+  <p class="lead">
+    Hermosillo es una ciudad seca. Casi toda su lluvia cae en tres meses.
+    Las emergencias de calle llegan con ella.
+  </p>
+</section>
+
+<section class="bloque wrap">
+  <p class="pie-fig">
+    Cada año por separado, mes por mes. Arriba la lluvia, abajo las llamadas.
+    Elige un año o deja que avancen solos.
+  </p>
+  <div class="anios" id="anios" role="group" aria-label="Año que se muestra"></div>
+  <div class="pic" id="pic"></div>
+  <p class="nota">
+    De julio a septiembre cae el <strong>65.3%</strong> de la lluvia del año y entra
+    el <strong>62.1%</strong> de las llamadas. Compara dos años. En agosto de 2022
+    cayeron 176.7 mm y entraron 200 llamadas. En todo 2023 llovieron 78.5 mm,
+    y el pico de julio se quedó en 108.
+  </p>
+</section>
+
+<section class="bloque wrap">
+  <h3>Entre más fuerte la lluvia, más llamadas</h3>
+  <p class="lead">
+    En un día de temporada sin lluvia, el 911 recibe 1.7 llamadas por agua,
+    drenaje o árboles caídos. Mueve la barra y mira qué pasa.
+  </p>
+  <div class="panel">
+    <div class="pic-tit"><span class="emo">☎️</span> Llamadas al 911 por día, según <span class="emo">🌧️</span> la lluvia de ese día</div>
+    <div class="barras" id="barras" role="group"
+         aria-label="Llamadas al 911 según la lluvia del día"></div>
+    <div class="ejes" id="ejes"></div>
+    <label for="sl" style="display:block;font-size:13px;color:var(--text-3);margin-top:18px">
+      <span class="emo">🌧️</span> Lluvia de ese día
+    </label>
+    <input type="range" id="sl" min="0" max="4" step="1" value="0"
+           aria-label="Cuánto llovió ese día">
+    <div class="lectura">
+      <div class="n num" id="lec-n">1.7</div>
+      <div class="t" id="lec-t">llamadas en un día de temporada sin lluvia.
+        Así fueron 1,001 días entre junio y octubre.</div>
+    </div>
+  </div>
+  <p class="nota">
+    Junio a octubre, 2018 a 2025. Solo 16 días en ocho años pasaron de 20 mm.
+    Las dos barras más altas descansan en esos pocos días. Tómalas como un orden
+    de magnitud, no como un pronóstico.
+  </p>
+</section>
+
+<!-- ================================================== ACTO 2 · DÓNDE -->
+<section class="acto wrap">
+  <div class="n">2 · Dónde pasa</div>
+  <h2>Importa junto a qué arroyo vives, no a qué distancia</h2>
+  <p class="lead">
+    La distancia al arroyo cuenta, pero solo la mitad. Lo que de verdad cambia
+    las cosas es el tamaño del arroyo.
+  </p>
+</section>
+
+<section class="bloque wrap">
+  <h3>Las inundaciones sí ocurren más cerca del agua</h3>
+  <p class="lead">
+    Qué tan lejos del arroyo más cercano está el centro de la colonia. La mitad
+    de las colonias está más cerca que esta cifra, y la mitad más lejos.
+  </p>
+  <svg class="viz" id="dist" viewBox="0 0 700 220" role="img"
+       aria-label="Las llamadas por inundación ocurren a 347 metros del cauce, el drenaje a 428 y el terreno a 511"></svg>
+  <p class="nota">
+    Las llamadas por inundación entran <strong>164 metros más cerca</strong> de un
+    arroyo que las de árboles y terreno. Estar cerca del agua sí cuenta.
+  </p>
+</section>
+
+<div class="scrolly">
+  <div class="stage">
+    <canvas id="mapa"></canvas>
+    <div class="leyenda" id="leyenda"></div>
+  </div>
+  <div class="steps">
+    <section class="step" data-escena="0">
+      <div class="card">
+        <h3>Hermosillo está construida sobre arroyos secos</h3>
+        <p>La ciudad creció encima de una red de arroyos que casi nunca llevan
+        agua.</p>
+        <p>Las líneas gruesas son los colectores. Son los arroyos grandes:
+        recogen el agua de media ciudad y se la llevan.</p>
+      </div>
+    </section>
+
+    <section class="step" data-escena="1">
+      <div class="card">
+        <div class="big num">706</div>
+        <div class="big-sub">de 762 colonias, el 92.7%</div>
+        <h3>706 de las 762 colonias tienen un arroyo cerca</h3>
+        <p>Cada una tiene un arroyo a menos de un kilómetro. La colonia más
+        apartada de toda la ciudad está a 2,188 metros.</p>
+        <p>Si bastara con estar cerca, se inundaría Hermosillo entera.</p>
+      </div>
+    </section>
+
+    <section class="step" data-escena="2">
+      <div class="card">
+        <h3>Lo que cambia es el tamaño del arroyo</h3>
+        <p>Agrupamos las 762 colonias en cuatro vecindarios de arroyo. El grupo
+        depende de los tres arroyos más cercanos a cada colonia: qué tan grandes
+        son y qué tan cerca pasan.</p>
+        <p>Un arroyo de barrio y un colector no son la misma vecindad, aunque
+        pasen a la misma distancia.</p>
+      </div>
+    </section>
+
+    <section class="step" data-escena="3">
+      <div class="card">
+        <div class="big num" style="color:var(--r1)">3.5<span style="font-size:1.5rem"> veces</span></div>
+        <div class="big-sub">más llamadas cuando llueve</div>
+        <h3>Junto a los colectores: 3.5 veces más llamadas</h3>
+        <p>160 colonias, sobre todo en el norte. Sus arroyos son los más grandes
+        de la ciudad y pasan a 342 metros en promedio.</p>
+        <p>Cuando llueve 10 mm o más, sus llamadas se multiplican por 3.5. La
+        comparación es contra días secos del mismo mes.</p>
+      </div>
+    </section>
+
+    <section class="step" data-escena="4">
+      <div class="card">
+        <div class="big num" style="color:var(--text-2)">0.9<span style="font-size:1.5rem"> veces</span></div>
+        <div class="big-sub">prácticamente sin cambio</div>
+        <h3>Las más pegadas al agua casi no se mueven</h3>
+        <p>173 colonias tienen un arroyo a 241 metros en promedio. Están más
+        cerca del agua que el grupo anterior.</p>
+        <p>Pero son arroyos chicos, y cuando llueve sus llamadas no suben. Estar
+        cerca del agua no basta. Importa junto a cuál.</p>
+      </div>
+    </section>
+
+    <section class="step" data-escena="5">
+      <div class="card">
+        <div class="big num amb">60</div>
+        <div class="big-sub">colonias que se repiten</div>
+        <h3>Las mismas 60 colonias se repiten cada año</h3>
+        <p>Sesenta colonias recibieron llamadas tras la lluvia en tres años o
+        más. Entre ellas juntan el 60% de todas las llamadas ubicadas tras una
+        lluvia.</p>
+        <p>San Benito, Balderrama, Olivares, Centro y Sahuaro encabezan la lista.
+        No es azar. Es una lista que puedes revisar antes de julio.</p>
+      </div>
+    </section>
+  </div>
+</div>
+
+<section class="bloque wrap">
+  <h3>Cuánto sube cada vecindario cuando llueve</h3>
+  <p class="lead">
+    Veces que suben las llamadas tras una lluvia de 10 mm o más. La comparación
+    es contra días secos del mismo mes. La línea marca qué tan firme es la
+    cifra: entre más larga, menos seguros estamos del número exacto.
+  </p>
+  <svg class="viz" id="dots" viewBox="0 0 700 312" role="img"
+       aria-label="Cuánto suben las llamadas en cada vecindario de arroyo, con su rango probable"></svg>
+  <p class="nota">
+    Los rangos son anchos porque hay pocos meses con lluvia fuerte. Fíjate en el
+    orden, no en el decimal. Junto a los colectores la respuesta es claramente
+    mayor que junto a los arroyos chicos.
+  </p>
+</section>
+
+<section class="bloque wrap">
+  <h3>¿Junto a qué tipo de arroyo está tu colonia?</h3>
+  <p class="lead">Busca cualquiera de las 762 colonias de la ciudad.</p>
+  <div class="buscador">
+    <label for="q" style="display:block;font-size:13px;color:var(--text-3);margin-bottom:7px">
+      Nombre de la colonia
+    </label>
+    <input type="text" id="q" autocomplete="off" placeholder="San Benito, Centro, Sahuaro…">
+    <ul class="sugs" id="sugs" role="listbox" aria-label="Colonias"></ul>
+  </div>
+  <div id="ficha"></div>
+</section>
+
+<section class="cierre">
+  <div class="wrap">
+    <p class="remate">
+      Seis días al año deciden la carga.<br>
+      Y el daño lo reparte <b>el tamaño del arroyo</b>.
+    </p>
+
+    <details>
+      <summary>Qué mide esto y qué no</summary>
+      <div class="cont">
+        <ul>
+          <li>Las cifras son del <strong>grupo de colonias</strong>, no de una
+          colonia en particular. Si comparas una colonia contra otra, la distancia
+          al arroyo no predice nada. Lo medimos en 378 colonias y salió casi cero:
+          0.04. En esa escala, 0 es ninguna relación y 1 es total. El patrón solo
+          aparece al agrupar.</li>
+          <li>Esto no prueba una causa. Comparamos contra días secos del mismo
+          mes, lo que descuenta calor, vacaciones y tendencia. Pero no demuestra
+          que la lluvia sea la causa.</li>
+          <li>La lluvia no viene de un pluviómetro en la ciudad. Viene de una
+          estimación que promedia zonas de varios kilómetros. Las tormentas
+          locales se pierden, así que estas cifras se quedan cortas.</li>
+          <li>Una de cada cinco llamadas no se pudo ubicar en una colonia. El 911
+          captura la colonia como texto libre.</li>
+          <li>No sabemos cuánta gente vive en cada colonia, así que ningún conteo
+          es una tasa por habitante. Las 60 colonias que se repiten también son
+          las más grandes: 0.55 km² contra 0.08 km² del resto. Parte del efecto
+          es tamaño, no riesgo.</li>
+          <li>El mapa de arroyos del INEGI no incluye el drenaje pluvial de la
+          ciudad. Por eso las inundaciones del Centro, lejos de los arroyos,
+          apuntan a otra causa.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details>
+      <summary>Fuentes</summary>
+      <div class="cont">
+        <table>
+          <thead><tr><th>Fuente</th><th>Qué aporta</th></tr></thead>
+          <tbody>
+            <tr><td>Llamadas al 911, 2018 a 2025</td><td>4,176 llamadas de 28 tipos ligados al agua y al terreno</td></tr>
+            <tr><td>Open-Meteo</td><td>Lluvia diaria estimada para un punto de la ciudad</td></tr>
+            <tr><td>INEGI, DCAH 2025</td><td>Las 762 colonias de la ciudad</td></tr>
+            <tr><td>INEGI, Red Hidrográfica 1:50,000</td><td>Los arroyos, su tamaño y su importancia</td></tr>
+          </tbody>
+        </table>
+        <p style="margin-top:14px">
+          Datos de llamadas:
+          <a href="https://huggingface.co/datasets/Marcelinux/llamadas911_colonias_hermosillo_2018_2025">Marcelinux en Hugging Face</a>,
+          CC-BY-4.0. Lluvia: <a href="https://open-meteo.com">Open-Meteo</a>.
+          Colonias y arroyos: <a href="https://www.inegi.org.mx/programas/dcah/">INEGI</a>.
+        </p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Cómo se calculó</summary>
+      <div class="cont">
+        <ul>
+          <li>Un día cuenta como "tras lluvia" si ese día, o alguno de los siete
+          anteriores, cayeron 10 mm o más. Un día seco es el que no llegó a 1 mm
+          en esa misma ventana.</li>
+          <li>Comparamos siempre dentro del mismo mes. Así la temporada no empuja
+          el resultado por su cuenta.</li>
+          <li>Los cuatro vecindarios salen de agrupar las colonias por sus tres
+          arroyos más próximos. De cada uno pesan tres rasgos: qué tan grande es,
+          qué tan importante y qué tan cerca pasa.</li>
+          <li>Para el rango probable volvimos a sortear meses completos, no días
+          sueltos. Los días de un mismo mes comparten la misma tormenta, así que
+          contarlos por separado daría una precisión falsa.</li>
+        </ul>
+      </div>
+    </details>
+
+    <p class="pie">
+      Proyecto de Ingeniería de Características, Maestría en Ciencia de Datos,
+      Universidad de Sonora. Corte de datos: 16 de noviembre de 2026.
+      Las cifras de esta página coinciden con el reporte ejecutivo y el reporte
+      técnico del proyecto.
+    </p>
+  </div>
+</section>
+
+<div id="tip" aria-hidden="true"></div>
+
+<script>
+(function(){
+"use strict";
+
+var CTX={
+  0:{nom:"Lejos de los arroyos",       n:183, q:1.45, lo:0.98, hi:2.18, col:"#519ced", dist:722},
+  1:{nom:"Junto a un colector grande", n:160, q:3.49, lo:1.72, hi:7.18, col:"#cce3fd", dist:342},
+  2:{nom:"Arroyos chicos, muy cerca",  n:173, q:0.89, lo:0.50, hi:2.23, col:"#1b64be", dist:241},
+  3:{nom:"Los más pegados al agua",    n:246, q:2.12, lo:1.27, hi:3.68, col:"#84b9f3", dist:168}
+};
+var AGUA="#338ced", AMBAR="#e76624", TENUE="#273349", TXT2="#93a1b8", TXT3="#64748b";
+var INTEN=[
+  {et:"Seco",       sub:"menos de 1 mm", v:1.7,  d:1001},
+  {et:"1 a 10 mm",  sub:"llovizna",      v:5.1,  d:155},
+  {et:"10 a 20 mm", sub:"lluvia fuerte", v:9.0,  d:21},
+  {et:"20 a 40 mm", sub:"tormenta",      v:16.8, d:10},
+  {et:"40 mm o más",sub:"tormenta grande",v:18.7,d:6}
+];
+var GRUPO={inundacion_directa:"Inundación", drenaje_y_red_de_agua:"Drenaje",
+           terreno:"Árboles y terreno"};
+
+var DATA=null, cols=[], meta=null;
+var tip=document.getElementById("tip");
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function hex(h){return [parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),
+                        parseInt(h.slice(5,7),16)];}
+function mezcla(a,b,k){var x=hex(a),y=hex(b);
+  return "rgb("+Math.round(x[0]+(y[0]-x[0])*k)+","+Math.round(x[1]+(y[1]-x[1])*k)+
+         ","+Math.round(x[2]+(y[2]-x[2])*k)+")";}
+
+/* ---------------------------------------------------------------- mapa */
+function Mapa(canvas, leyenda){
+  var c=canvas, g2=c.getContext("2d");
+  var W=0,H=0,sc=1,ox=0,oy=0,dpr=1;
+  var escena=0, destino=0, t=1, raf=null, hover=null;
+
+  function medir(){
+    var r=c.parentNode.getBoundingClientRect();
+    dpr=Math.min(window.devicePixelRatio||1,2);
+    W=Math.max(r.width,1); H=Math.max(r.height,1);
+    c.width=Math.round(W*dpr); c.height=Math.round(H*dpr);
+    c.style.width=W+"px"; c.style.height=H+"px";
+    g2.setTransform(dpr,0,0,dpr,0,0);
+    if(!meta) return;
+    var ancha=W>=860;
+    var zx=ancha?W*0.42:0, zw=ancha?W*0.56:W;
+    var zy=ancha?H*0.06:H*0.04, zh=ancha?H*0.88:H*0.64;
+    sc=Math.min(zw/meta.ancho, zh/meta.alto);
+    ox=zx+(zw-meta.ancho*sc)/2; oy=zy+(zh-meta.alto*sc)/2;
+  }
+  function px(p){return [ox+p[0]*sc, oy+(meta.alto-p[1])*sc];}
+  function trazar(rings){
+    for(var i=0;i<rings.length;i++){
+      var r=rings[i]; if(r.length<3) continue;
+      var p=px(r[0]); g2.moveTo(p[0],p[1]);
+      for(var j=1;j<r.length;j++){var q=px(r[j]); g2.lineTo(q[0],q[1]);}
+      g2.closePath();
+    }
+  }
+  // 0 arroyos · 1 cerca de un arroyo · 2 los cuatro vecindarios
+  // 3 colectores · 4 arroyos chicos · 5 las 60
+  function colorDe(co,e){
+    if(e===0) return null;
+    if(e===1) return co.d<1000 ? AGUA : null;
+    if(e===2) return CTX[co.c].col;
+    if(e===3) return co.c===1 ? CTX[1].col : null;
+    if(e===4) return co.c===2 ? CTX[2].col : null;
+    if(e===5) return co.s>=3 ? AMBAR : null;
+    return null;
+  }
+  function pintar(){
+    g2.clearRect(0,0,W,H);
+    if(!DATA) return;
+    var ea=escena, eb=destino, k=t, i;
+    for(i=0;i<cols.length;i++){
+      var co=cols[i];
+      var ca=colorDe(co,ea), cb=colorDe(co,eb);
+      g2.beginPath(); trazar(co.g);
+      g2.fillStyle="#273449"; g2.fill();
+      var al=0, color=null;
+      if(ca&&cb){ color=(ca===cb)?ca:mezcla(ca,cb,k); al=1; }
+      else if(cb){ color=cb; al=k; }
+      else if(ca){ color=ca; al=1-k; }
+      if(color&&al>0.01){
+        g2.fillStyle=color; g2.globalAlpha=al*0.9; g2.fill(); g2.globalAlpha=1;
+      }
+      g2.strokeStyle="rgba(13,19,31,.75)"; g2.lineWidth=0.5; g2.stroke();
+    }
+    function peso(e){return e===0?1:0.6;}
+    var fza=Math.max(peso(ea),peso(eb));
+    g2.lineCap="round";
+    for(i=0;i<DATA.arroyos.length;i++){
+      var a=DATA.arroyos[i], grande=a.o>=4;
+      g2.beginPath();
+      var p=px(a.p[0]); g2.moveTo(p[0],p[1]);
+      for(var j=1;j<a.p.length;j++){var q=px(a.p[j]); g2.lineTo(q[0],q[1]);}
+      g2.strokeStyle= grande ? "rgba(125,196,255,"+(0.92*fza)+")"
+                             : "rgba(94,160,224,"+(0.46*fza)+")";
+      g2.lineWidth= grande?2.2:0.9; g2.stroke();
+    }
+    if(hover){ g2.beginPath(); trazar(hover.g);
+      g2.strokeStyle="#fff"; g2.lineWidth=1.8; g2.stroke(); }
+  }
+  function animar(){ t=Math.min(1,t+0.06); pintar();
+    if(t<1) raf=requestAnimationFrame(animar); else {escena=destino; raf=null;} }
+  function ir(e){ if(e===destino) return;
+    escena=destino; destino=e; t=0; leer(e);
+    if(!raf) raf=requestAnimationFrame(animar); }
+
+  var LEY={
+    0:null,
+    1:[["Arroyo a menos de 1 km",AGUA],["Más lejos","#273449"]],
+    2:[["Junto a un colector · 3.5 veces",CTX[1].col],
+       ["Los más pegados al agua · 2.1 veces",CTX[3].col],
+       ["Lejos de los arroyos · 1.4 veces",CTX[0].col],
+       ["Arroyos chicos, muy cerca · 0.9 veces",CTX[2].col]],
+    3:[["Junto a un colector grande",CTX[1].col],["Las demás","#273449"]],
+    4:[["Arroyos chicos, muy cerca",CTX[2].col],["Las demás","#273449"]],
+    5:[["Llamadas en 3 años o más",AMBAR],["Las demás","#273449"]]
+  };
+  var TIT={1:"Distancia al arroyo",2:"Cuánto sube cada vecindario",
+           3:"El vecindario que más sube",4:"El que casi no se mueve",
+           5:"Las 60 que se repiten"};
+  function leer(e){
+    if(!leyenda) return;
+    var L=LEY[e];
+    if(!L){leyenda.classList.remove("on"); return;}
+    var h='<div class="tit">'+esc(TIT[e]||"")+"</div>";
+    for(var i=0;i<L.length;i++)
+      h+='<div class="fila"><span class="sw" style="background:'+L[i][1]+
+         '"></span>'+esc(L[i][0])+"</div>";
+    leyenda.innerHTML=h; leyenda.classList.add("on");
+  }
+  function dentro(co,mx,my){
+    if(mx<co.bb[0]||mx>co.bb[2]||my<co.bb[1]||my>co.bb[3]) return false;
+    var hit=false;
+    for(var r=0;r<co.g.length;r++){
+      var ring=co.g[r];
+      for(var i=0,j=ring.length-1;i<ring.length;j=i++){
+        var a=px(ring[i]), b=px(ring[j]);
+        if((a[1]>my)!==(b[1]>my) && mx<(b[0]-a[0])*(my-a[1])/(b[1]-a[1])+a[0]) hit=!hit;
+      }
+    }
+    return hit;
+  }
+  c.addEventListener("mousemove",function(ev){
+    if(!DATA) return;
+    var r=c.getBoundingClientRect(), mx=ev.clientX-r.left, my=ev.clientY-r.top, f=null;
+    for(var i=0;i<cols.length;i++){ if(dentro(cols[i],mx,my)){f=cols[i];break;} }
+    if(f!==hover){ hover=f; pintar(); }
+    if(f){
+      var extra = destino===5
+        ? (f.s>=3 ? f.s+" años con llamadas tras lluvia" : "No está entre las 60")
+        : CTX[f.c].nom+" · sube "+CTX[f.c].q.toFixed(1)+" veces al llover";
+      tip.innerHTML="<b>"+esc(f.n)+"</b><span>"+esc(extra)+"</span>";
+      tip.classList.add("on");
+      tip.style.left=Math.min(ev.clientX+14, window.innerWidth-tip.offsetWidth-10)+"px";
+      tip.style.top=Math.max(8, ev.clientY-tip.offsetHeight-12)+"px";
+    } else tip.classList.remove("on");
+  });
+  c.addEventListener("mouseleave",function(){
+    hover=null; tip.classList.remove("on"); pintar();});
+  function bbs(){
+    for(var i=0;i<cols.length;i++){
+      var co=cols[i], x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+      for(var r=0;r<co.g.length;r++) for(var j=0;j<co.g[r].length;j++){
+        var p=px(co.g[r][j]);
+        if(p[0]<x0)x0=p[0]; if(p[0]>x1)x1=p[0];
+        if(p[1]<y0)y0=p[1]; if(p[1]>y1)y1=p[1];
+      }
+      co.bb=[x0,y0,x1,y1];
+    }
+  }
+  return {redim:function(){medir(); if(DATA){bbs(); pintar();}}, ir:ir,
+          marcar:function(co){hover=co; pintar();}};
+}
+var mapa=null;
+
+/* ------------------------------------------------- carrusel por año */
+/* Pictograma: cada emoji vale 25 unidades, la misma escala en los dos
+   paneles para que se puedan comparar de un vistazo. El emoji a media
+   tinta es la fracción que sobra. */
+var UNIDAD=25, RANURAS=10, LAPSO=3000;
+var MESES=["enero","febrero","marzo","abril","mayo","junio","julio",
+           "agosto","septiembre","octubre","noviembre","diciembre"];
+var INI=["E","F","M","A","M","J","J","A","S","O","N","D"];
+var anios=[], anio=null, reloj=null, corre=true, visible=false;
+
+function lento(){
+  return window.matchMedia("(prefers-reduced-motion:reduce)").matches;
+}
+function realce(emo){ return '<span class="emo">'+emo+"</span>"; }
+function porAnio(a){
+  var r={};
+  DATA.mensual.forEach(function(x){
+    if(x.m.slice(0,4)===a) r[+x.m.slice(5,7)]=x;
+  });
+  return r;
+}
+function unidades(v, emo){
+  if(v<=0) return '<span class="cero">·</span>';
+  var llenos=Math.min(Math.floor(v/UNIDAD), RANURAS),
+      resto=(v-llenos*UNIDAD)/UNIDAD, s="";
+  if(resto>0 && llenos<RANURAS)
+    s+='<span class="g" style="opacity:'+(0.25+0.6*resto).toFixed(2)+'">'+emo+"</span>";
+  for(var i=0;i<llenos;i++) s+='<span class="g">'+emo+"</span>";
+  return s;
+}
+function panelPic(emo, titulo, mes, campo){
+  var s='<div class="panel-pic"><div class="pic-tit">'+realce(emo)+" "+esc(titulo)+
+        '</div><div class="rejilla">', k;
+  for(k=1;k<=12;k++){
+    var m=mes[k];
+    if(!m){ s+='<div class="col"><span class="sindato" title="Sin datos">·</span></div>'; }
+    else {
+      var v=m[campo];
+      s+='<div class="col" title="'+esc(MESES[k-1])+": "+
+         (campo==="ll" ? v.toFixed(1)+" mm" : v+" llamadas")+'">'+
+         unidades(v,emo)+"</div>";
+    }
+  }
+  s+='</div><div class="meses">';
+  for(k=0;k<12;k++)
+    s+="<span"+((k>=6&&k<=8)?' class="jas"':"")+">"+INI[k]+"</span>";
+  return s+"</div></div>";
+}
+function pintarAnio(a){
+  var caja=document.getElementById("pic"), mes=porAnio(a);
+  var ll=0, c=0, n=0;
+  for(var k=1;k<=12;k++) if(mes[k]){ ll+=mes[k].ll; c+=mes[k].c; n=k; }
+  var parcial = n<12 ? " hasta "+MESES[n-1] : "";
+  caja.innerHTML=
+    '<div class="lamina"><div class="pic-cab"><div class="y">'+a+
+    '<span style="font-size:13px;color:var(--text-3);font-family:var(--body);'+
+    'margin-left:9px">'+esc(parcial)+"</span></div>"+
+    '<div class="tot"><b>'+ll.toFixed(1)+" mm</b> de lluvia<br><b>"+
+    c+"</b> llamadas al 911</div></div>"+
+    panelPic("🌧️","Lluvia por mes",mes,"ll")+
+    panelPic("☎️","Llamadas al 911 por mes",mes,"c")+
+    '<div class="pic-pie"><span>Cada '+realce("🌧️")+' son 25 mm · cada '+
+    realce("☎️")+' son 25 llamadas</span>'+
+    "<span>Julio, agosto y septiembre en ámbar</span></div></div>";
+  document.querySelectorAll("#anios button[data-a]").forEach(function(b){
+    b.setAttribute("aria-pressed", b.dataset.a===a ? "true" : "false");});
+  anio=a;
+}
+function cambiar(a){
+  var hoja=document.querySelector("#pic .lamina");
+  if(!hoja||lento()){ pintarAnio(a); return; }
+  hoja.classList.add("fuera");
+  setTimeout(function(){ pintarAnio(a); },190);
+}
+function avanzar(){
+  var i=anios.indexOf(anio);
+  cambiar(anios[(i+1)%anios.length]);
+}
+function latir(){ if(reloj||!corre||!visible) return; reloj=setInterval(avanzar,LAPSO); }
+function quieto(){ clearInterval(reloj); reloj=null; }
+function botonPlay(){
+  var b=document.getElementById("play");
+  b.textContent = corre ? "Pausar" : "Reproducir";
+  b.setAttribute("aria-label", corre ? "Pausar el avance automático"
+                                     : "Reanudar el avance automático");
+}
+function carrusel(){
+  anios=[];
+  DATA.mensual.forEach(function(x){
+    var a=x.m.slice(0,4); if(anios.indexOf(a)<0) anios.push(a);
+  });
+  var barra=document.getElementById("anios"), h="";
+  anios.forEach(function(a){
+    h+='<button type="button" data-a="'+a+'" aria-pressed="false">'+a+"</button>";
+  });
+  h+='<span class="sep"></span>'+
+     '<button type="button" id="play" class="play">Pausar</button>';
+  barra.innerHTML=h;
+  barra.addEventListener("click",function(ev){
+    var b=ev.target.closest("button"); if(!b) return;
+    if(b.id==="play"){ corre=!corre; corre?latir():quieto(); botonPlay(); return; }
+    corre=false; quieto(); botonPlay(); cambiar(b.dataset.a);
+  });
+  var caja=document.getElementById("pic");
+  caja.addEventListener("mouseenter",quieto);
+  caja.addEventListener("mouseleave",latir);
+  if(lento()) corre=false;      // el sistema pide no animar: se queda quieto
+  botonPlay();
+  pintarAnio(anios[0]);
+  new IntersectionObserver(function(es){
+    visible=es[0].isIntersecting;
+    visible?latir():quieto();
+  },{threshold:0.2}).observe(caja);
+}
+
+/* ------------------------------------------------------------- barras */
+function barras(){
+  var cont=document.getElementById("barras"), ejes=document.getElementById("ejes");
+  var max=20, h="", e="";
+  for(var i=0;i<INTEN.length;i++){
+    var d=INTEN[i];
+    h+='<button class="barra" type="button" data-i="'+i+'" aria-pressed="'+(i===0)+'">'+
+       '<span class="v num">'+d.v.toFixed(1)+'</span>'+
+       '<span class="f" style="height:'+(d.v/max*100)+'%"></span></button>';
+    e+="<div>"+(i ? '<span class="gotas">'+Array(i+1).join("🌧️")+"</span>" : "")+
+       "<br>"+esc(d.et)+'<br><span class="sub">'+esc(d.sub)+"</span></div>";
+  }
+  cont.innerHTML=h; ejes.innerHTML=e;
+  cont.addEventListener("click",function(ev){
+    var b=ev.target.closest(".barra"); if(b) sel(+b.dataset.i);});
+  document.getElementById("sl").addEventListener("input",function(){sel(+this.value);});
+}
+function sel(i){
+  var d=INTEN[i];
+  document.querySelectorAll(".barra").forEach(function(b){
+    b.setAttribute("aria-pressed",(+b.dataset.i===i)?"true":"false");});
+  document.getElementById("sl").value=i;
+  document.getElementById("lec-n").textContent=d.v.toFixed(1);
+  var veces=i===0?"":" Son "+(d.v/1.7).toFixed(1)+" veces un día seco.";
+  document.getElementById("lec-t").textContent=
+    "llamadas en un día de "+(i===0?"temporada sin lluvia":d.et.toLowerCase())+"."+
+    veces+" Así fueron "+d.d.toLocaleString("es-MX")+" días entre junio y octubre.";
+}
+
+/* ------------------------------------------------------ distancia ---- */
+function distancia(){
+  var sv=document.getElementById("dist");
+  var d=DATA.dist_grupo;
+  var filas=[["inundacion_directa",d.inundacion_directa],
+             ["drenaje_y_red_de_agua",d.drenaje_y_red_de_agua],
+             ["terreno",d.terreno]];
+  var W=700,H=220,L=168,R=70,T=22;
+  var max=600, bh=30, gap=22;
+  var s='<g font-family="IBM Plex Sans,sans-serif">';
+  for(var g=0;g<=600;g+=200){
+    var x=L+g/max*(W-L-R);
+    s+='<line x1="'+x+'" y1="'+(T-8)+'" x2="'+x+'" y2="'+(T+filas.length*(bh+gap))+
+       '" stroke="'+TENUE+'" stroke-width="1"/>';
+    s+='<text x="'+x+'" y="'+(T+filas.length*(bh+gap)+18)+'" fill="'+TXT3+
+       '" font-size="12" text-anchor="middle">'+g+' m</text>';
+  }
+  for(var i=0;i<filas.length;i++){
+    var y=T+i*(bh+gap), v=filas[i][1], w=v/max*(W-L-R), clave=(i===0);
+    s+='<rect x="'+L+'" y="'+y+'" width="'+w.toFixed(1)+'" height="'+bh+
+       '" rx="4" fill="'+(clave?CTX[1].col:AGUA)+'" fill-opacity="'+(clave?"1":".5")+'"/>';
+    s+='<text x="'+(L-14)+'" y="'+(y+bh/2+5)+'" fill="'+(clave?"#e8eef7":TXT2)+
+       '" font-size="14.5" text-anchor="end"'+(clave?' font-weight="600"':'')+'>'+
+       esc(GRUPO[filas[i][0]])+'</text>';
+    s+='<text x="'+(L+w+12).toFixed(1)+'" y="'+(y+bh/2+5)+'" fill="'+
+       (clave?"#e8eef7":TXT2)+'" font-size="14.5" font-weight="600">'+v+' m</text>';
+  }
+  s+="</g>"; sv.innerHTML=s;
+}
+
+/* ------------------------------------------------------------ dot plot */
+function dotplot(){
+  var sv=document.getElementById("dots");
+  var W=700,H=312,L=210,R=96,T=26,B=62, lo=0.4, hi=8;
+  function X(v){return L+(Math.log(v)-Math.log(lo))/(Math.log(hi)-Math.log(lo))*(W-L-R);}
+  var orden=[1,3,0,2];
+  var s='<g font-family="IBM Plex Sans,sans-serif">';
+  // El eje lleva numeros pelones y la unidad se dice una sola vez abajo:
+  // repetir "veces" en cada marca es ruido.
+  [0.5,1,2,4,8].forEach(function(v){
+    s+='<line x1="'+X(v)+'" y1="'+T+'" x2="'+X(v)+'" y2="'+(H-B)+
+       '" stroke="'+TENUE+'" stroke-width="1"/>';
+    s+='<text x="'+X(v)+'" y="'+(H-B+20)+'" fill="'+TXT3+
+       '" font-size="12" text-anchor="middle">'+v+'</text>';
+  });
+  s+='<text x="'+((L+W-R)/2)+'" y="'+(H-B+42)+'" fill="'+TXT2+
+     '" font-size="12.5" text-anchor="middle">veces que suben las llamadas</text>';
+  s+='<line x1="'+X(1)+'" y1="'+T+'" x2="'+X(1)+'" y2="'+(H-B)+'" stroke="'+TXT3+
+     '" stroke-width="1.5" stroke-dasharray="4 4"/>';
+  s+='<text x="'+X(1)+'" y="'+(T-9)+'" fill="'+TXT2+
+     '" font-size="12" text-anchor="middle">igual que un día seco</text>';
+  for(var i=0;i<orden.length;i++){
+    var k=orden[i], c=CTX[k], y=T+26+i*((H-B-T-62)/3), clave=(k===1);
+    s+='<line x1="'+X(c.lo)+'" y1="'+y+'" x2="'+X(c.hi)+'" y2="'+y+'" stroke="'+
+       c.col+'" stroke-opacity=".38" stroke-width="7" stroke-linecap="round"/>';
+    s+='<circle cx="'+X(c.q)+'" cy="'+y+'" r="'+(clave?9:7)+'" fill="'+c.col+
+       '" stroke="#0d131f" stroke-width="2"/>';
+    s+='<text x="'+(L-16)+'" y="'+(y+5)+'" fill="'+(clave?"#e8eef7":TXT2)+
+       '" font-size="14.5" text-anchor="end"'+(clave?' font-weight="600"':'')+'>'+
+       esc(c.nom)+'</text>';
+    s+='<text x="'+(W-R+12)+'" y="'+(y+5)+'" fill="'+(clave?"#e8eef7":TXT2)+
+       '" font-size="15" font-weight="600">'+c.q.toFixed(1)+' veces</text>';
+  }
+  s+="</g>"; sv.innerHTML=s;
+}
+
+/* -------------------------------------------------------------- buscar */
+function buscador(){
+  var q=document.getElementById("q"), sugs=document.getElementById("sugs"),
+      ficha=document.getElementById("ficha");
+  function norm(s){return s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();}
+  q.addEventListener("input",function(){
+    var v=norm(q.value.trim());
+    if(v.length<2){sugs.innerHTML=""; return;}
+    sugs.innerHTML=cols.filter(function(c){return norm(c.n).indexOf(v)>=0;})
+      .slice(0,8).map(function(c){
+        return '<li><button type="button" data-id="'+esc(c.id)+'">'+esc(c.n)+"</button></li>";
+      }).join("");
+  });
+  sugs.addEventListener("click",function(ev){
+    var b=ev.target.closest("button"); if(!b) return;
+    var c=cols.find(function(x){return x.id===b.dataset.id;});
+    sugs.innerHTML=""; q.value=c.n; mostrar(c);
+  });
+  function mostrar(c){
+    var k=CTX[c.c];
+    ficha.innerHTML='<div class="ficha"><h3>'+esc(c.n)+"</h3>"+
+      '<div class="ctx">'+esc(k.nom)+"</div><div class=\"datos\">"+
+      '<div class="d"><div class="n num" style="color:'+k.col+'">'+k.q.toFixed(1)+
+        ' veces</div><div class="l">sube su vecindario al llover</div></div>'+
+      '<div class="d"><div class="n num">'+c.d.toLocaleString("es-MX")+
+        ' m</div><div class="l">al arroyo más cercano</div></div>'+
+      '<div class="d"><div class="n num">'+c.t+
+        '</div><div class="l">llamadas ubicadas, 2018 a 2025</div></div>'+
+      '<div class="d"><div class="n num">'+c.s+
+        '</div><div class="l">años con llamadas tras lluvia</div></div></div>'+
+      (c.s>=3?'<div class="pill">Entre las 60 que se repiten</div>':"")+
+      '<div class="aviso" style="margin-top:16px">Esas '+k.q.toFixed(1)+
+      ' veces son del grupo completo, las '+k.n+' colonias, no de '+esc(c.n)+
+      ' sola. Colonia por colonia los datos no alcanzan para una cifra propia.'+
+      '</div></div>';
+    if(mapa) mapa.marcar(c);
+  }
+}
+
+/* ------------------------------------------------------------- arranque */
+function arranque(){
+  mapa=Mapa(document.getElementById("mapa"),document.getElementById("leyenda"));
+  barras(); sel(0);
+  fetch("datos.json").then(function(r){
+    if(!r.ok) throw new Error(r.status); return r.json();
+  }).then(function(d){
+    DATA=d; meta=d.meta; cols=d.colonias;
+    mapa.redim(); carrusel(); distancia(); dotplot(); buscador();
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting) mapa.ir(+e.target.getAttribute("data-escena"));
+      });
+    },{rootMargin:"-45% 0px -45% 0px"});
+    document.querySelectorAll("[data-escena]").forEach(function(p){io.observe(p);});
+  }).catch(function(){
+    var l=document.getElementById("leyenda");
+    l.innerHTML='<div class="tit">Mapa no disponible</div>No se pudieron cargar los datos.';
+    l.classList.add("on");
+  });
+  var tmr=null;
+  window.addEventListener("resize",function(){
+    clearTimeout(tmr); tmr=setTimeout(function(){mapa.redim();},140);});
+}
+if(document.readyState==="loading")
+  document.addEventListener("DOMContentLoaded",arranque);
+else arranque();
+})();
+</script>
+</body>
+</html>
